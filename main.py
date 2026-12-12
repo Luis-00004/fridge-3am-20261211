@@ -6,6 +6,10 @@ Pure-stdlib deterministic PNG generator. Draws the inside of a fridge at
 headphones, eyes closed, dancing to a different song (a different music
 bubble over each head), while a crossed-out speaker and a SHHH sign keep
 the joke silent. Writes /output/entry.png (1024x1024).
+
+Composition: two shelves of three dancers each, a disco ball and the
+3:00 AM clock up top, and the caption band between the shelves spelling
+out the gag so it reads in about two seconds.
 """
 import math
 import os
@@ -13,6 +17,7 @@ import struct
 import zlib
 
 W = H = 1024
+OUTPUT_PATH = "/output/entry.png"
 SS = 2                      # supersampling factor for anti-aliasing
 IW, IH = W * SS, H * SS
 FB = bytearray(IW * IH * 3)
@@ -513,9 +518,8 @@ def encode_png():
 
 def main():
     draw()
-    out = "/output/entry.png"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "wb") as fh:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "wb") as fh:
         fh.write(encode_png())
 
 
